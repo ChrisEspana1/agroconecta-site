@@ -1,0 +1,107 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f0f4f8;
+  color: #333;
+}
+
+.login-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.login-left, .login-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.login-left {
+  background-color: #ffffff;
+  text-align: center;
+}
+
+.login-image {
+  width: 80px;
+  height: auto;
+  margin-bottom: 1rem;
+}
+
+.login-left h2 {
+  color: #3f51b5;
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.login-left p {
+  color: #666;
+  margin-bottom: 1.5rem;
+}
+
+app-button-providers {
+  width: 80%;
+  margin-bottom: 1rem;
+}
+
+.small-text {
+  display: block;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.log-in-redirect a {
+  color: #5c6bc0;
+  text-decoration: none;
+}
+
+.log-in-redirect a:hover {
+  text-decoration: underline;
+}
+
+.terms {
+  font-size: 0.8rem;
+  color: #999;
+  margin-top: 1rem;
+}
+
+.login-right {
+  background: url('/assets/images/bg-login.jpg') no-repeat center center/cover;
+  position: relative;
+}
+
+.overlay {
+  background-color: rgba(0, 0, 0, 0.4);
+  color: #fff;
+  text-align: center;
+  padding: 2rem;
+  border-radius: 12px;
+}
+
+.overlay h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.overlay p {
+  font-size: 1rem;
+}
+
+@media (max-width: 768px) {
+  .login-container {
+    flex-direction: column;
+  }
+
+  .login-right {
+    height: 200px;
+  }
+}

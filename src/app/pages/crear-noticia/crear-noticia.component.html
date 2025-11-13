@@ -1,0 +1,43 @@
+<div class="crear-noticia-container">
+  <h2>Crear Noticia o Evento</h2>
+  <p>Comparte información relevante con la comunidad agrícola</p>
+
+  <form [formGroup]="formCrear" (ngSubmit)="publicar()">
+    <label>Tipo de Contenido</label>
+    <div class="tipo-opciones">
+      <label><input type="radio" formControlName="tipo" value="noticia" /> Noticia</label>
+      <label><input type="radio" formControlName="tipo" value="evento" /> Evento</label>
+    </div>
+
+    <label>Título</label>
+    <input type="text" formControlName="titulo" placeholder="Ingresa el título" />
+
+    <label>Descripción</label>
+    <textarea formControlName="descripcion" placeholder="Escribe la descripción"></textarea>
+
+    <label>Imagen (URL)</label>
+    <input type="text" formControlName="imagen_url" placeholder="https://ejemplo.com/imagen.jpg" />
+
+    <label>Etiquetas</label>
+    <input type="text" formControlName="etiquetas" placeholder="Separa las etiquetas con comas" />
+
+    <div *ngIf="formCrear.get('tipo')?.value === 'evento'">
+      <label>Fecha del Evento</label>
+      <input type="datetime-local" formControlName="fecha_evento" />
+    </div>
+
+    <button type="submit" [disabled]="formCrear.invalid || publicando">
+      {{ publicando ? 'Publicando...' : 'Publicar Contenido' }}
+    </button>
+  </form>
+
+  <!-- Mensaje de éxito -->
+  <div *ngIf="mensaje" class="alert success">
+    {{ mensaje }}
+  </div>
+
+  <!-- Mensaje de error -->
+  <div *ngIf="error" class="alert error">
+    {{ error }}
+  </div>
+</div>

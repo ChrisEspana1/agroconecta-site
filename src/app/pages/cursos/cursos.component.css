@@ -1,0 +1,199 @@
+
+/* Estilo general */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f4f4;
+  margin: 0;
+  padding: 0;
+}
+
+/* Encabezado de cursos */
+.courses-header {
+  background: linear-gradient(135deg, #4CAF50, #2E7D32);
+  color: white;
+  text-align: center;
+  padding: 3rem 1rem;
+  border-bottom: 4px solid #C8E6C9;
+}
+.courses-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+.courses-header p {
+  font-size: 1.2rem;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* Contenedor principal */
+.container {
+  display: flex;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+/* Sidebar de filtros */
+.sidebar {
+  background: #E8F5E9;
+  color: #2E7D32;
+  border-radius: 12px;
+  padding: 2rem 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  min-width: 220px;
+  max-width: 260px;
+}
+.sidebar h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.filter-group {
+  margin-bottom: 1.2rem;
+}
+.filter-group label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+}
+.filter-group select,
+.filter-group input {
+  width: 100%;
+  padding: 0.6rem;
+  border-radius: 6px;
+  border: 1px solid #A5D6A7;
+  margin-bottom: 0.5rem;
+}
+.sidebar .btn {
+  background-color: #4CAF50;
+  color: white;
+  font-weight: bold;
+  padding: 0.8rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  width: 100%;
+}
+.sidebar .btn:hover {
+  background-color: #388E3C;
+}
+
+/* Lista de cursos */
+.courses-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: center;
+  padding: 24px 0;
+  flex: 1;
+}
+
+/* Tarjetas de curso */
+.course-card {
+  background: url('/assets/images/planta.png') no-repeat center center;
+  background-size: cover;
+  color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  padding: 20px;
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: transform 0.3s ease;
+}
+.course-card:hover {
+  transform: translateY(-5px);
+}
+.course-card h3 {
+  color: e0d8c0;
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+}
+.course-card p {
+  font-size: 1rem;
+  margin-bottom: 16px;
+}
+.course-card .btn {
+  background: #C8E6C9;
+  color: #2E7D32;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+.course-card .btn:hover {
+  background: #A5D6A7;
+}
+.course-card {
+  position: relative;
+  background: url('/assets/images/planta.png') no-repeat center center;
+  background-size: cover;
+  color: #fff;
+}
+
+.course-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0, 0, 0, 0.4); /* oscurece el fondo */
+  border-radius: 12px;
+  z-index: 0;
+}
+
+.course-card * {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* Paginación */
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 2rem 0;
+}
+.pagination button {
+  background: #A5D6A7;
+  color: #2E7D32;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.pagination button.active,
+.pagination button:hover {
+  background: #4CAF50;
+  color: white;
+}
+
+/* Footer */
+footer {
+  background: #C8E6C9;
+  color: #2E7D32;
+  text-align: center;
+  padding: 1rem 0;
+  margin-top: 2rem;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .container {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .sidebar {
+    max-width: 100%;
+    margin-bottom: 1rem;
+  }
+  .courses-list {
+    justify-content: flex-start;
+  }
+}
